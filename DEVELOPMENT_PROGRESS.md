@@ -1,5 +1,13 @@
 # Ход разработки
 
+## Автоматическое развёртывание — 14 декабря 2026
+
+- Проверен реальный предыдущий Actions run `49260717405`: `verify` прошёл, `deploy` получил HTTP 404 с сообщением о не включённом Pages. Сейчас API подтверждает публичный репозиторий, Pages `build_type=workflow`, URL `https://balsong.github.io/DevOpsAcademy/`, HTTPS enforced и включённые Actions.
+- Workflow дополнен `configure-pages`, ограничением deploy на main, правильным base, проверкой публичного сайта и commit SHA, timeouts, сохранением traces при ошибке; ручной `workflow_dispatch` сохранён. Личный PAT не добавлялся ни в исходники, ни в Actions secrets.
+- PWA id / start_url / scope явно привязаны к base. Добавлены проверки путей JS / CSS / шрифта / иконок, артефакта, source/history secret scan и HTTPS smoke check. Backend сохранён локальным, публичная версия использует имеющийся JSON import результатов.
+- Локально: `VITE_BASE_PATH=/DevOpsAcademy/ npm run check` — 11 тестов, TypeScript, content и production build прошли; `make test-agent` — 22 passed, 20 opt-in Docker-тестов skipped. `VITE_BASE_PATH=/DevOpsAcademy/ npm run test:e2e` — **56 passed**: PC Chromium, мобильный Chromium, WebKit / iPhone и Pixel 7 / Android. Проверены реальные перезапуски браузерного процесса с тем же профилем, offline, manifest / SW scope и отсутствие автоматических обращений к локальному агенту. Имя и версия IndexedDB не менялись.
+- Итог публикации подтверждается job `verify-publication` в GitHub Actions; SHA доступен через `build-info.json`. Реальные физические телефоны не подключались, мобильные проверки выполнены эмуляцией браузеров.
+
 ## Подготовка к push — 14 декабря 2026
 
 Владелец запросил отправку проекта на GitHub. Проверены `origin = https://github.com/Balsong/DevOpsAcademy.git` и ветка main; в удалённом репозитории до отправки находится начальный commit `285a12a` с README. Исходный PDF, `.local`, зависимости и результаты тестов исключены через `.gitignore`; проверка исходников не обнаружила приватных ключей и токенов.

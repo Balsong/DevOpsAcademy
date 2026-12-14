@@ -8,12 +8,15 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/write-build-info.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate:content": "tsx scripts/validate-content.ts",
-    "check": "npm run validate:content && npm test && npm run build"
+    "verify:build": "node scripts/verify-build.mjs",
+    "verify:secrets": "node scripts/verify-secrets.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "check": "npm run verify:secrets && npm run validate:content && npm test && npm run build && npm run verify:build"
   },
   "dependencies": {
     "react": "^19.3.1",

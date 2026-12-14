@@ -2,8 +2,17 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+const base = process.env.VITE_BASE_PATH || "/";
+if (
+  !/^\/(?:[A-Za-z0-9_.-]+\/)*$/.test(base) ||
+  base.split("/").includes("..")
+) {
+  throw new Error(
+    "VITE_BASE_PATH must be an absolute directory path ending in /.",
+  );
+}
 export default defineConfig({
-  base: process.env.VITE_BASE_PATH || "/",
+  base,
   build: {
     rolldownOptions: {
       output: {
@@ -28,9 +37,13 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "prompt",
+      scope: base,
       includeAssets: ["icons/*.png", "icons/*.svg"],
       manifest: {
         name: "DevOps Academy",
+        id: base,
+        start_url: base,
+        scope: base,
         short_name: "DevOps",
         lang: "ru",
         description: "От первых команд до инженерной практики. В своём темпе.",

@@ -3,49 +3,55 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: academy-${{ github.ref }}
-  cancel-in-progress: true
+  group: academy-pages-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  VITE_BASE_PATH: /DevOpsAcademy/
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
           cache: npm
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - run: npm ci
       - run: pip install -r apps/lab-agent/requirements.txt
-      - name: Compute Pages base
-        shell: bash
-        run: |
-          repo="${GITHUB_REPOSITORY#*/}"
-          if [[ "$repo" == *.github.io ]]; then
-            echo 'VITE_BASE_PATH=/' >> "$GITHUB_ENV"
-          else
-            echo "VITE_BASE_PATH=/$repo/" >> "$GITHUB_ENV"
-          fi
-      - run: npm run check
+      - name: Check secrets, content, tests and static Pages artifact
+        run: npm run check
       - run: make test-agent
       - run: docker pull ubuntu:24.04
       - run: ACADEMY_TEST_REAL=1 python -m pytest tests/agent/test_real_labs.py -q
       - run: npx playwright install --with-deps chromium webkit
-      - run: npm run test:e2e
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+      - name: Test production build on PC, iPhone and Android
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results
+          path: test-results/
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -53,5 +59,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify GitHub Pages configuration
+        uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment
+  verify-publication:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Verify published HTML, assets, PWA and font over HTTPS
+        run: npm run verify:site
