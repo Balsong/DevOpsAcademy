@@ -10,6 +10,20 @@ afterEach(async () => {
   for (const t of db.tables) await t.clear();
 });
 describe("IndexedDB and backups", () => {
+  it("puts a new technology error into its existing review card without changing lab results", async () => {
+    await saveAnswer(
+      "course-kubernetes-workloads",
+      1,
+      false,
+      false,
+      2,
+      "lesson-card-course-kubernetes-workloads",
+    );
+    expect(
+      (await db.reviews.get("lesson-card-course-kubernetes-workloads"))?.due,
+    ).toBeLessThanOrEqual(Date.now());
+    expect(await db.reports.count()).toBe(0);
+  });
   it("saves quiz answer and next cursor atomically, rejecting a stale second tab", async () => {
     await saveQuizAnswer("diagnostic", 0, 1, false, 10, "card-01");
     expect((await db.progress.get("diagnostic"))?.step).toBe(1);

@@ -78,6 +78,7 @@ export async function saveAnswer(
   correct: boolean,
   completed: boolean,
   nextStep: number,
+  reviewCardId?: string,
 ) {
   await db.transaction(
     "rw",
@@ -104,9 +105,11 @@ export async function saveAnswer(
       });
       if (!correct)
         await db.reviews.put({
-          id: lessonId.startsWith("linux-")
-            ? `card-${lessonId.slice(-2)}`
-            : `mistake-${lessonId}-${nextStep}`,
+          id:
+            reviewCardId ??
+            (lessonId.startsWith("linux-")
+              ? `card-${lessonId.slice(-2)}`
+              : `mistake-${lessonId}-${nextStep}`),
           due: Date.now(),
           interval: 0,
           ease: 2.5,

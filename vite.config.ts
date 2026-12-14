@@ -19,6 +19,10 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: "curriculum-content",
+              test: /content[\\/]curriculum[\\/]catalog\.json/,
+            },
+            {
               name: "react-vendor",
               test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
             },

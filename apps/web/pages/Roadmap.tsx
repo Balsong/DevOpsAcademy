@@ -10,7 +10,9 @@ import { ModulesRoadmap } from "./Learn";
 export function RoadmapPage() {
   const [view, setView] = useState<"source" | "modules">("source");
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<"all" | "overview" | "planned">("all");
+  const [filter, setFilter] = useState<
+    "all" | "overview" | "planned" | "lesson"
+  >("all");
   const [message, setMessage] = useState("");
   const progress = useLiveQuery(() => db.progress.toArray()) ?? [];
   const known = new Set(
@@ -113,15 +115,16 @@ export function RoadmapPage() {
                 onChange={(e) => setFilter(e.target.value as typeof filter)}
               >
                 <option value="all">Все темы</option>
+                <option value="lesson">Есть развёрнутый урок</option>
                 <option value="overview">Есть вводный обзор</option>
                 <option value="planned">Подробный материал в плане</option>
               </select>
             </label>
           </div>
           <p className="map-legend">
-            <span className="status-tag success">Обзор</span> Тема затронута в
-            готовом уроке. <span className="status-tag">В плане</span> Подробный
-            урок ещё готовится. P0 / P1 — приоритет академии.
+            <span className="status-tag success">Урок</span> Тема разобрана в
+            авторском материале с заданием и самопроверкой. Рецензия новых
+            материалов продолжается. P0 / P1 — приоритет академии.
           </p>
           <div className="source-map-list">
             {sourceRoadmap.areas.map((area) => {
@@ -177,7 +180,7 @@ export function RoadmapPage() {
                                   className="topic-lesson"
                                   to={`/lesson/${topic.lessonId}`}
                                 >
-                                  Обзор
+                                  {topic.status === "lesson" ? "Урок" : "Обзор"}
                                   <ArrowRight size={13} />
                                 </Link>
                               ) : (

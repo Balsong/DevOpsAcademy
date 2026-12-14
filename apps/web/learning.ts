@@ -1,4 +1,14 @@
-import type { Review } from "../../packages/shared/schema";
+import type { Review, Lesson, Progress } from "../../packages/shared/schema";
+export function recommendLesson(lessons: Lesson[], progress: Progress[]) {
+  const active = progress
+    .filter((p) => !p.completed && lessons.some((l) => l.id === p.id))
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0];
+  return (
+    lessons.find((l) => l.id === active?.id) ??
+    lessons.find((l) => !progress.some((p) => p.id === l.id && p.completed)) ??
+    lessons[0]
+  );
+}
 export function schedule(
   id: string,
   previous: Review | undefined,

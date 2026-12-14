@@ -13,10 +13,19 @@ import {
   RotateCcw,
   Terminal,
 } from "lucide-react";
-import { course, lessons, practiceLabs } from "../data";
+import {
+  course,
+  lessons,
+  practiceLabs,
+  sourceRoadmap,
+  lessonCardId,
+  lessonAreaLabel,
+} from "../data";
 import { db, saveAnswer, saveQuizAnswer } from "../storage";
 import { Back, Empty, Meter, PageTitle, Row } from "../ui";
 import { useAgent } from "../agent";
+import { NoteEditor } from "./Library";
+import { recommendLesson } from "../learning";
 export function HomePage() {
   const [minutes, setMinutes] = useState(10);
   const agentTarget = useAgent();
@@ -31,9 +40,7 @@ export function HomePage() {
     progress.some((p) => p.id === l.id && p.completed),
   ).length;
   const diagnostic = progress.find((p) => p.id === "diagnostic");
-  const current =
-    lessons.find((l) => !progress.some((p) => p.id === l.id && p.completed)) ??
-    lessons[0];
+  const current = recommendLesson(lessons, progress);
   const due = data?.reviews.filter((r) => r.due <= Date.now()).length ?? 0;
   const verified = new Set(
     data?.reports
@@ -69,11 +76,13 @@ export function HomePage() {
           <section className="next-session">
             <div className="session-caption">
               <span className="module-chip">
-                {diagnostic?.completed ? "01" : "Старт"}
+                {diagnostic?.completed
+                  ? String(current.module).padStart(2, "0")
+                  : "Старт"}
               </span>
               <span>
                 {diagnostic?.completed
-                  ? "Linux System Administration"
+                  ? course.modules.find((m) => m.id === current.module)?.name
                   : "Знакомство с академией"}
               </span>
             </div>
@@ -165,24 +174,18 @@ export function HomePage() {
               {course.modules.slice(0, 4).map((m) => (
                 <Row
                   key={m.id}
-                  to={m.id === 1 ? "/learn" : "/roadmap"}
+                  to={`/learn?module=${m.id}`}
                   code={String(m.id).padStart(2, "0")}
                   title={m.name}
                   description={m.description}
-                  end={
-                    m.id === 1
-                      ? `${completed} / ${lessons.length}`
-                      : m.id === 0
-                        ? "Начните здесь"
-                        : "Впереди"
-                  }
+                  end={`${lessons.filter((l) => l.module === m.id && progress.some((p) => p.id === l.id && p.completed)).length} / ${lessons.filter((l) => l.module === m.id).length}`}
                 />
               ))}
             </div>
             <div className="course-progress">
               <Meter value={completed} max={lessons.length} />
               <span>
-                {completed} из {lessons.length} уроков Linux завершено
+                {completed} из {lessons.length} уроков завершено
               </span>
             </div>
           </section>
@@ -281,8 +284,10 @@ export function ModulesRoadmap() {
   return (
     <>
       <div className="notice">
-        Сейчас доступен модуль Linux: 20 уроков, 15 лабораторий и 5 учебных
-        инцидентов. Следующие модули наполняются постепенно.
+        {lessons.length} уроков во всех {course.modules.length} модулях. Новые
+        авторские материалы проходят рецензию. Реальные автоматические проверки
+        пока доступны для Linux; практикумы других уроков проверяются
+        самостоятельно.
       </div>
       <div className="roadmap-list">
         {course.modules.map((m) => (
@@ -296,12 +301,8 @@ export function ModulesRoadmap() {
             <div>
               <div className="section-heading">
                 <h2>{m.name}</h2>
-                <span className={`status-tag ${m.id === 1 ? "success" : ""}`}>
-                  {m.id === 1
-                    ? "Доступно"
-                    : m.id === 0
-                      ? "Настройка"
-                      : "В плане"}
+                <span className="status-tag success">
+                  {lessons.filter((l) => l.module === m.id).length} уроков
                 </span>
               </div>
               <p className="muted">{m.description}</p>
@@ -310,17 +311,19 @@ export function ModulesRoadmap() {
                   <span key={t}>{t}</span>
                 ))}
               </div>
-              {m.id === 1 ? (
+              {lessons.some((l) => l.module === m.id) ? (
                 <>
                   <Meter
                     value={
-                      lessons.filter((l) =>
-                        progress.some((p) => p.id === l.id && p.completed),
+                      lessons.filter(
+                        (l) =>
+                          l.module === m.id &&
+                          progress.some((p) => p.id === l.id && p.completed),
                       ).length
                     }
-                    max={lessons.length}
+                    max={lessons.filter((l) => l.module === m.id).length}
                   />
-                  <Link className="text-button" to="/learn">
+                  <Link className="text-button" to={`/learn?module=${m.id}`}>
                     Перейти к урокам
                     <ArrowRight size={17} />
                   </Link>
@@ -340,12 +343,38 @@ export function ModulesRoadmap() {
 }
 export function LearnPage() {
   const [query, setQuery] = useState("");
+  const [params, setParams] = useSearchParams();
+  const area = params.get("area") ?? "all";
+  const module = params.get("module");
   const progress = useLiveQuery(() => db.progress.toArray()) ?? [];
+  const areas = [
+    ...new Set([
+      ...sourceRoadmap.areas.map((a) => a.id),
+      "onboarding",
+      "python",
+      "security",
+      "sre",
+    ]),
+  ];
+  const filtered = lessons.filter(
+    (l) =>
+      (area === "all" || l.area === area) &&
+      (module === null || l.module === Number(module)) &&
+      [
+        l.title,
+        l.command.syntax,
+        lessonAreaLabel(l.area),
+        ...(l.sections ?? []).map((s) => s.title),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+  );
   return (
     <>
       <PageTitle
-        title="Изучаем Linux"
-        description="20 небольших уроков. Понимание, команды и проверка себя."
+        title="Уроки DevOps"
+        description={`${lessons.length} уроков: от первых команд до Kubernetes, доставки и надёжности.`}
         action={
           <Link className="button secondary" to="/diagnostic">
             Входная диагностика
@@ -359,37 +388,62 @@ export function LearnPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <span className="muted">Модуль 01 · Junior P0</span>
-      </div>
-      <div className="panel lesson-list">
-        {lessons
-          .filter((l) =>
-            (l.title + l.command.syntax)
-              .toLowerCase()
-              .includes(query.toLowerCase()),
-          )
-          .map((l) => (
-            <Row
-              key={l.id}
-              to={`/lesson/${l.id}`}
-              code={
-                progress.some((p) => p.id === l.id && p.completed) ? (
-                  <Check size={19} />
-                ) : (
-                  l.id.slice(-2)
-                )
-              }
-              title={l.title}
-              description={l.command.syntax}
-              end={`${l.minutes} мин`}
-            />
+        <select
+          aria-label="Технология"
+          value={area}
+          onChange={(e) => {
+            const next = new URLSearchParams(params);
+            next.delete("module");
+            if (e.target.value === "all") next.delete("area");
+            else next.set("area", e.target.value);
+            setParams(next);
+          }}
+        >
+          <option value="all">Все технологии</option>
+          {areas.map((a) => (
+            <option key={a} value={a}>
+              {lessonAreaLabel(a)}
+            </option>
           ))}
+        </select>
       </div>
-      {!lessons.some((l) =>
-        (l.title + l.command.syntax)
-          .toLowerCase()
-          .includes(query.toLowerCase()),
-      ) && <Empty>По запросу ничего не найдено.</Empty>}
+      <div className="lesson-catalog-summary">
+        <span>
+          {filtered.length} уроков
+          {module !== null
+            ? ` · Модуль ${String(module).padStart(2, "0")}`
+            : ""}
+        </span>
+        {module !== null && (
+          <Link className="text-button" to="/learn">
+            Все модули
+          </Link>
+        )}
+      </div>
+      <p className="small muted curriculum-note">
+        Новые материалы — авторские черновики с заданиями и критериями
+        самопроверки. Проверка понимания и настоящая лаборатория учитываются
+        отдельно.
+      </p>
+      <div className="panel lesson-list">
+        {filtered.map((l, i) => (
+          <Row
+            key={l.id}
+            to={`/lesson/${l.id}`}
+            code={
+              progress.some((p) => p.id === l.id && p.completed) ? (
+                <Check size={19} />
+              ) : (
+                String(i + 1).padStart(2, "0")
+              )
+            }
+            title={l.title}
+            description={`${lessonAreaLabel(l.area)} · ${l.sourceGroup ?? l.command.syntax}`}
+            end={`${l.minutes} мин`}
+          />
+        ))}
+      </div>
+      {!filtered.length && <Empty>По запросу ничего не найдено.</Empty>}
     </>
   );
 }
@@ -435,7 +489,14 @@ export function LessonPage() {
     setBusy(true);
     try {
       const correct = selected === lesson!.quiz.answer;
-      await saveAnswer(lesson!.id, selected, correct, correct, correct ? 3 : 2);
+      await saveAnswer(
+        lesson!.id,
+        selected,
+        correct,
+        correct,
+        correct ? 3 : 2,
+        lessonCardId(lesson!.id),
+      );
       setResult(correct);
     } catch {
       setError("Не удалось сохранить ответ. Попробуйте ещё раз.");
@@ -447,13 +508,31 @@ export function LessonPage() {
     <div className="reading-width">
       <Back />
       <div className="lesson-meta">
-        <span>Модуль 01 · Урок {lesson.id.slice(-2)}</span>
+        <span>
+          Модуль {String(lesson.module).padStart(2, "0")} ·{" "}
+          {lessonAreaLabel(lesson.area)}
+        </span>
         <span>
           <Clock3 size={15} />
           {lesson.minutes} мин · {lesson.priority}
         </span>
       </div>
       <PageTitle title={lesson.title} />
+      {lesson.status === "draft" && (
+        <p className="lesson-draft-note">
+          Авторский материал · рецензия в процессе
+        </p>
+      )}
+      {Boolean(lesson.prerequisites?.length) && (
+        <div className="lesson-prerequisites">
+          <span>Перед уроком:</span>
+          {lesson.prerequisites?.map((id) => (
+            <Link className="text-button" key={id} to={`/lesson/${id}`}>
+              {lessons.find((l) => l.id === id)?.title ?? id}
+            </Link>
+          ))}
+        </div>
+      )}
       <div className="step-tabs">
         {["Теория", "Команда", "Проверка", "Итог"].map((s, i) => (
           <span key={s} className={step === i ? "active" : ""}>
@@ -466,6 +545,16 @@ export function LessonPage() {
           <h2>📘 [ТЕОРИЯ]</h2>
           {lesson.theory.map((p) => (
             <p key={p}>{p}</p>
+          ))}
+          {lesson.sections?.map((section, i) => (
+            <section
+              className="lesson-topic-section"
+              key={section.topicId ?? section.title}
+              id={`lesson-topic-${i}`}
+            >
+              <h3>{section.title}</h3>
+              <p>{section.text}</p>
+            </section>
           ))}
           <div className="callout">
             <h3>🧠 [ЗАПОМНИТЬ]</h3>
@@ -506,6 +595,26 @@ export function LessonPage() {
             Официальная документация
             <ArrowRight size={17} />
           </a>
+          {lesson.practice && (
+            <div className="lesson-practice">
+              <h2>💻 [ПРАКТИКА]</h2>
+              <p className="small muted">
+                Среда: {lesson.practice.environment}
+              </p>
+              <p>{lesson.practice.task}</p>
+              <h3>✅ Критерии самостоятельной проверки</h3>
+              <ul>
+                {lesson.practice.criteria.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <p className="small muted">
+                Это самостоятельный практикум. Автоматический валидатор для него
+                пока не подключён; просмотр урока и ответы на вопросы не
+                засчитывают практику.
+              </p>
+            </div>
+          )}
         </article>
       )}
       {step === 2 && (
@@ -561,8 +670,10 @@ export function LessonPage() {
           </span>
           <h2>Ещё один шаг сделан</h2>
           <p>
-            Теория по теме «{lesson.title}» завершена. Закрепите её в настоящем
-            Linux.
+            Теория по теме «{lesson.title}» завершена.{" "}
+            {lesson.practice
+              ? "Вернитесь к заданию и проверьте результат по критериям."
+              : "Закрепите её в настоящем Linux."}
           </p>
           <div className="button-row">
             {related && (
@@ -581,7 +692,27 @@ export function LessonPage() {
           <p className="small muted">
             Просмотр теории не подтверждает практический навык.
           </p>
+          {lesson.practice && (
+            <details className="completed-practice">
+              <summary>Задание для закрепления</summary>
+              <p>{lesson.practice.task}</p>
+              <ul>
+                {lesson.practice.criteria.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <p className="small muted">
+                Самостоятельная проверка в среде: {lesson.practice.environment}.
+              </p>
+            </details>
+          )}
         </section>
+      )}
+      {lesson.sections && (
+        <NoteEditor
+          id={`lesson-note-${lesson.id}`}
+          label="📝 [КОНСПЕКТ] Ваши выводы по теме"
+        />
       )}
       {error && (
         <p role="alert" className="error-text">
@@ -642,7 +773,7 @@ export function QuizPage({ diagnostic = false }: { diagnostic?: boolean }) {
         selected,
         correct,
         questions.length,
-        card ? `card-${card.id.slice(-2)}` : undefined,
+        card ? lessonCardId(card.id) : undefined,
       );
       setFeedback({ question, correct, index: step });
     } catch {

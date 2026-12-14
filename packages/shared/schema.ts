@@ -20,7 +20,7 @@ export const roadmapSchema = z.object({
               title: z.string(),
               priority: z.enum(["P0", "P1", "P2"]),
               lessonId: z.string().nullable(),
-              status: z.enum(["overview", "planned"]),
+              status: z.enum(["overview", "planned", "lesson"]),
             }),
           ),
         }),
@@ -58,6 +58,29 @@ export const lessonSchema = z.object({
   }),
   quiz: quizSchema,
   reference: z.string().url(),
+  area: z.string().optional(),
+  status: z.enum(["draft", "reviewed"]).optional(),
+  authoredAt: z.string().optional(),
+  cardId: z.string().optional(),
+  sourceGroup: z.string().optional(),
+  prerequisites: z.array(z.string()).optional(),
+  sections: z
+    .array(
+      z.object({
+        topicId: z.string().optional(),
+        title: z.string(),
+        text: z.string().min(80),
+      }),
+    )
+    .optional(),
+  practice: z
+    .object({
+      environment: z.string(),
+      task: z.string(),
+      criteria: z.array(z.string()).min(2),
+      verification: z.literal("self-check"),
+    })
+    .optional(),
 });
 export const labSchema = z.object({
   id: z.string().regex(/^(LINUX|INC)-\d{3}$/),

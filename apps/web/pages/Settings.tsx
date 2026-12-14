@@ -159,9 +159,9 @@ export function SettingsPage({ offlineReady }: { offlineReady: boolean }) {
         </section>
         <section className="panel">
           <h2>О программе</h2>
-          <p>DevOps Academy 0.1 · По мотивам вашего English Metro.</p>
+          <p>DevOps Academy 0.2 · По мотивам вашего English Metro.</p>
           <p>
-            {course.lessons.length} уроков Linux · {course.cards.length}{" "}
+            {course.lessons.length} уроков DevOps · {course.cards.length}{" "}
             карточки · {course.labs.filter((l) => l.type !== "Incident").length}{" "}
             лабораторий ·{" "}
             {course.labs.filter((l) => l.type === "Incident").length} файловых
@@ -169,8 +169,9 @@ export function SettingsPage({ offlineReady }: { offlineReady: boolean }) {
           </p>
           <p className="small muted">{course.target}</p>
           <p className="small muted">
-            Источники проверены: {course.reviewedAt}. Остальные модули
-            обозначены на карте как планируемые.
+            В программе есть материалы всех 16 модулей. Новые авторские уроки
+            проходят рецензию; самостоятельные практикумы не подменяют проверку
+            настоящей инфраструктуры.
           </p>
         </section>
       </div>

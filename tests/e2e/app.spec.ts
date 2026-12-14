@@ -16,9 +16,16 @@ test("home, roadmap and available curriculum", async ({ page }) => {
     .click();
   await expect(page.locator(".roadmap-module")).toHaveCount(16);
   await page.goto("./#/learn");
-  await expect(page.locator(".lesson-list .list-row")).toHaveCount(20);
+  await expect(page.locator(".lesson-list .list-row")).toHaveCount(
+    course.lessons.length,
+  );
   await page.getByRole("textbox", { name: "Поиск уроков" }).fill("systemd");
-  await expect(page.locator(".lesson-list .list-row")).toHaveCount(1);
+  expect(
+    await page.locator(".lesson-list .list-row").count(),
+  ).toBeGreaterThanOrEqual(1);
+  await expect(
+    page.getByRole("heading", { name: "systemd и службы в VM", exact: true }),
+  ).toBeVisible();
 });
 test("source DevOps Map includes supplementary topics and persists familiarity", async ({
   page,
@@ -48,7 +55,7 @@ test("source DevOps Map includes supplementary topics and persists familiarity",
     page.getByRole("button", { name: "Знакомо: git init", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await search.fill("");
-  await page.getByLabel("Готовность материала").selectOption("overview");
+  await page.getByLabel("Готовность материала").selectOption("lesson");
   expect(await page.locator(".map-topic").count()).toBeGreaterThan(20);
   await expect(page.locator(".topic-planned")).toHaveCount(0);
 });
@@ -228,10 +235,12 @@ test("production PWA reloads offline and keeps lessons and font", async ({
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   await page.goto("./#/learn");
-  await expect(page.locator(".lesson-list .list-row")).toHaveCount(20);
+  await expect(page.locator(".lesson-list .list-row")).toHaveCount(
+    course.lessons.length,
+  );
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "Изучаем Linux" }),
+    page.getByRole("heading", { name: "Уроки DevOps" }),
   ).toBeVisible();
   await page.goto("./#/lesson/linux-01");
   await expect(
@@ -280,7 +289,7 @@ test("all pages fit the viewport in both themes and render without errors", asyn
   await page.screenshot({
     path: `.local/qa/${testInfo.project.name}-dark.png`,
     fullPage: true,
-    animations: 'disabled',
+    animations: "disabled",
   });
   await page.goto("./#/settings");
   await page.getByRole("button", { name: "Светлая", exact: true }).click();

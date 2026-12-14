@@ -280,12 +280,19 @@ export function KnowledgePage() {
         <div className="reading-width">
           <NoteEditor id="personal-notes" label="Личный инженерный журнал" />
           {notes
-            .filter((n) => n.id !== "personal-notes" && n.text.includes(query))
+            .filter(
+              (n) =>
+                n.id !== "personal-notes" &&
+                !n.id.startsWith("hints-") &&
+                n.text.includes(query),
+            )
             .map((n) => (
               <section className="panel saved-note" key={n.id}>
                 <div className="section-heading">
                   <h3>
                     {labs.find((l) => l.id === n.id)?.title ??
+                      lessons.find((l) => `lesson-note-${l.id}` === n.id)
+                        ?.title ??
                       course.interviews.find((q) => q.id === n.id)?.question ??
                       n.id}
                   </h3>
@@ -323,7 +330,12 @@ export function StatsPage() {
       .map((r) => r.labId),
   );
   const attempts = data?.attempts ?? [];
-  const level = independent.size ? 3 : solved.size ? 2 : done ? 1 : 0;
+  const linuxDone = lessons.filter(
+    (l) =>
+      l.module === 1 &&
+      data?.progress.some((p) => p.id === l.id && p.completed),
+  ).length;
+  const level = independent.size ? 3 : solved.size ? 2 : linuxDone ? 1 : 0;
   return (
     <>
       <PageTitle
@@ -378,6 +390,29 @@ export function StatsPage() {
         <p className="small muted">
           Уровни 4–5 требуют отдельной аттестации: самостоятельной диагностики и
           применения в новой ситуации. Просмотры и серия занятий их не повышают.
+        </p>
+      </section>
+      <section className="panel">
+        <h2>Теория по модулям</h2>
+        <div className="module-theory-progress">
+          {course.modules.map((m) => {
+            const items = lessons.filter((l) => l.module === m.id);
+            const completed = items.filter((l) =>
+              data?.progress.some((p) => p.id === l.id && p.completed),
+            ).length;
+            return (
+              <Link key={m.id} to={`/learn?module=${m.id}`}>
+                <span>{m.name}</span>
+                <strong>
+                  {completed} / {items.length}
+                </strong>
+              </Link>
+            );
+          })}
+        </div>
+        <p className="small muted">
+          Выполненные теоретические уроки других технологий не повышают
+          практический уровень Linux.
         </p>
       </section>
       <section className="panel">
