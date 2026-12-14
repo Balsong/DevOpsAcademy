@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+"""Original lab definitions plus fixed validators. No learner task is executed here."""
+import json
+import shlex
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def script(path, body):
+    return "printf '%s' " + shlex.quote(body) + ' > ' + path + '; chmod 750 ' + path
+
+GOOD_HEALTH=script('/workspace/health.sh', "#!/bin/bash\nprintf 'OK\\n'\n")
+BAD_HEALTH=script('/workspace/health.sh', "#!/bin/bash\nprintf 'FAIL\\n'\nexit 1\n")
+EXIT_CHECK=script('/workspace/check.sh', '#!/bin/bash\ntest -f /workspace/ready\n')
+# Validators are code owned by the application, never accepted through the API.
+# id, title, initial fixture, criterion, fixed probe, expected, full hint
+ROWS=[
+('LINUX-001','Структура рабочего проекта',':','Каталоги app/config, app/logs и app/data существуют','test -d /workspace/app/config && test -d /workspace/app/logs && test -d /workspace/app/data && printf ready','ready','mkdir -p /workspace/app/{config,logs,data}'),
+('LINUX-002','Первая конфигурация',':','config.ini содержит только APP_ENV=training','cat /workspace/config.ini','APP_ENV=training',"printf 'APP_ENV=training\\n' > /workspace/config.ini"),
+('LINUX-003','Защита конфигурации',"printf 'mode=training\\n' > /workspace/config.ini; chmod 666 /workspace/config.ini",'config.ini доступен владельцу rw и группе r','stat -c %a /workspace/config.ini','640','chmod 640 /workspace/config.ini'),
+('LINUX-004','Сохранить копию перед изменением',"printf 'port=8080\\n' > /workspace/app.conf",'app.conf и app.conf.bak совпадают и источник сохранён','test -f /workspace/app.conf && cmp /workspace/app.conf /workspace/app.conf.bak && cat /workspace/app.conf.bak','port=8080','cp /workspace/app.conf /workspace/app.conf.bak'),
+('LINUX-005','Найти журналы приложения',"mkdir -p /workspace/app/a /workspace/app/b; touch /workspace/app/a/one.log /workspace/app/b/two.log /workspace/app/readme.txt",'found.txt содержит ровно два абсолютных log-пути','sort /workspace/found.txt','/workspace/app/a/one.log\n/workspace/app/b/two.log',"find /workspace/app -type f -name '*.log' > /workspace/found.txt"),
+('LINUX-006','Выделить ошибки из журнала',"printf 'INFO ready\\nERROR timeout\\nINFO request\\nERROR refused\\n' > /workspace/app.log",'errors.log содержит только две строки ERROR','cat /workspace/errors.log','ERROR timeout\nERROR refused','grep ERROR /workspace/app.log > /workspace/errors.log'),
+('LINUX-007','Посчитать события',"printf 'OK\\nFAIL\\nOK\\nFAIL\\nFAIL\\n' > /workspace/events.log",'fail-count.txt содержит число 3','tr -d \'[:space:]\' < /workspace/fail-count.txt','3','grep FAIL /workspace/events.log | wc -l > /workspace/fail-count.txt'),
+('LINUX-008','Создать проверяемый архив',"mkdir -p /workspace/data; printf 'voteops\\n' > /workspace/data/record.txt",'backup.tar извлекает исходный record.txt','tar -xOf /workspace/backup.tar data/record.txt','voteops','tar -cf /workspace/backup.tar -C /workspace data'),
+('LINUX-009','Восстановить данные',"mkdir -p /workspace/data; printf 'restore-me\\n' > /workspace/data/record.txt; tar -cf /workspace/backup.tar -C /workspace data; rm /workspace/data/record.txt",'Файл восстановлен из архива без изменения backup','cat /workspace/data/record.txt && tar -xOf /workspace/backup.tar data/record.txt','restore-me\nrestore-me','tar -xf /workspace/backup.tar -C /workspace'),
+('LINUX-010','Указатель активного релиза',"mkdir -p /workspace/releases/v1; printf 'v1\\n' > /workspace/releases/v1/version",'current — ссылка на существующий releases/v1','test -L /workspace/current && test -d /workspace/current && readlink /workspace/current','/workspace/releases/v1','ln -s /workspace/releases/v1 /workspace/current'),
+('LINUX-011','Исполняемый healthcheck',':','health.sh исполняется и выводит OK','test -x /workspace/health.sh && /bin/bash /workspace/health.sh','OK',GOOD_HEALTH),
+('LINUX-012','Контракт кода завершения',':','check.sh возвращает 0 с ready и ненулевой статус без ready',"test -x /workspace/check.sh && touch /workspace/ready && /bin/bash /workspace/check.sh >/dev/null 2>&1 && rm /workspace/ready && ! /bin/bash /workspace/check.sh >/dev/null 2>&1 && printf valid",'valid',EXIT_CHECK),
+('LINUX-013','Сводка повторяющихся записей',"printf 'api\\nworker\\napi\\napi\\nworker\\n' > /workspace/services.txt",'summary.txt содержит api 3 и worker 2','awk \'{print $1, $2}\' /workspace/summary.txt','3 api\n2 worker','sort /workspace/services.txt | uniq -c > /workspace/summary.txt'),
+('LINUX-014','Снимок архитектуры',':','architecture.txt совпадает с архитектурой учебного ядра','test "$(cat /workspace/architecture.txt)" = "$(uname -m)" && printf match','match','uname -m > /workspace/architecture.txt'),
+('LINUX-015','Baseline: собрать артефакт аудита',':','audit содержит release.txt, architecture.txt и identity.txt с фактическими данными','cmp /etc/os-release /workspace/audit/release.txt && test "$(cat /workspace/audit/architecture.txt)" = "$(uname -m)" && test "$(cat /workspace/audit/identity.txt)" = "$(id -u)" && printf verified','verified','mkdir -p /workspace/audit; cp /etc/os-release /workspace/audit/release.txt; uname -m > /workspace/audit/architecture.txt; id -u > /workspace/audit/identity.txt'),
+('INC-001','Сервис не читает конфигурацию',"mkdir -p /workspace/service; printf 'port=8080\\n' > /workspace/service/app.conf; chmod 000 /workspace/service/app.conf",'Конфигурация читается, имеет права 640 и исходное содержимое','test "$(stat -c %a /workspace/service/app.conf)" = 640 && cat /workspace/service/app.conf','port=8080','chmod 640 /workspace/service/app.conf'),
+('INC-002','После релиза пропал current',"mkdir -p /workspace/releases/v2; printf 'v2\\n' > /workspace/releases/v2/version; ln -s /workspace/releases/missing /workspace/current",'current — ссылка на работающий релиз v2','test -L /workspace/current && cat /workspace/current/version','v2','ln -sfn /workspace/releases/v2 /workspace/current'),
+('INC-003','Healthcheck завершился с ошибкой',BAD_HEALTH,'health.sh исполняемый, возвращает 0 и OK','test -x /workspace/health.sh && /bin/bash /workspace/health.sh','OK',GOOD_HEALTH),
+('INC-004','Конфигурация потеряна',"mkdir -p /workspace/archive; printf 'APP_ENV=training\\n' > /workspace/archive/app.conf; tar -cf /workspace/backup.tar -C /workspace/archive app.conf; rm /workspace/archive/app.conf",'app.conf в /workspace восстановлен из backup.tar','cat /workspace/app.conf && tar -xOf /workspace/backup.tar app.conf','APP_ENV=training\nAPP_ENV=training','tar -xf /workspace/backup.tar -C /workspace'),
+('INC-005','Журнал перестал пополняться',"printf 'INFO start\\n' > /workspace/app.log; chmod 440 /workspace/app.log",'Журнал доступен владельцу для записи с правами 640 и содержит исходную строку','test -w /workspace/app.log && test "$(stat -c %a /workspace/app.log)" = 640 && head -n 1 /workspace/app.log','INFO start','chmod 640 /workspace/app.log')]
+catalog=[]; validators={}
+for i,(ident,title,setup,criterion,probe,expected,solution) in enumerate(ROWS):
+    incident=ident.startswith('INC')
+    task=('В учебной файловой модели обнаружен симптом: '+title.lower()+'. Исследуйте /workspace и восстановите критерий приёмки. Это файловая модель, отдельный production-сервис здесь не запущен.' if incident else 'В отдельном Ubuntu-контейнере выполните задачу: '+criterion+'. Рабочая директория /workspace. Сохраните исходные данные, если задача не требует их восстановления.')
+    catalog.append(dict(id=ident,title=title,type='Incident' if incident else ('Guided Lab' if i<4 else 'Independent Lab'),priority='P0',minutes=20 if incident else 15,prerequisite=f'linux-{min(i+1,20):02}',context='NorthStack Technologies готовит учебное окружение VoteOps. '+('Команда ждёт диагностический отчёт и безопасное восстановление.' if incident else 'Senior DevOps просит воспроизводимый результат, который можно проверить независимо.'),task=task,criteria=[criterion],hints=['Сначала зафиксируйте фактическое состояние и сравните с критерием.', 'Проверьте нужные пути, типы файлов и права. Работайте только в /workspace.', 'Подойдут pwd, ls -la, cat, stat, find и bash -n; выберите инструмент по наблюдению.', 'Сравните содержимое целевого файла с требованием. Используйте stat -c %a для прав и readlink для ссылок.', solution],artifact=f'reports/{ident.lower()}.md'))
+    validators[ident]=dict(setup=setup,checks=[dict(name=criterion,command=probe,expected=expected,diagnostic='Исследуйте файл и его права в /workspace. Проверьте код завершения и содержимое. Не изменяйте хост.')],solution=solution)
+course_path=ROOT/'content/modules/course.json'; course=json.loads(course_path.read_text());course['labs']=catalog;course_path.write_text(json.dumps(course,ensure_ascii=False,indent=2)+'\n')
+out=ROOT/'validators';out.mkdir(exist_ok=True);(out/'linux.json').write_text(json.dumps(validators,ensure_ascii=False,indent=2)+'\n')
+print(f'Created {len(catalog)-5} labs and 5 isolated file-level incidents.')

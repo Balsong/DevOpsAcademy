@@ -1,0 +1,3147 @@
+{
+  "version": 1,
+  "source": "Roadmap Просто Devops (Copy).pdf",
+  "sourcePages": 1,
+  "extractedAt": "2026-12-13",
+  "note": "Порядок и темы взяты из пользовательской DevOps Map. Формулировки нормализованы; приоритеты P0/P1 — редакционная разметка академии. Статистика рынка и частоты вопросов из PDF не переносится как проверенный факт.",
+  "areas": [
+    {
+      "id": "git",
+      "order": "1",
+      "title": "Git",
+      "module": 4,
+      "groups": [
+        {
+          "title": "Основа",
+          "topics": [
+            {
+              "id": "git-a473ee9f9d",
+              "title": "git init",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-84d20a21b4",
+              "title": "git add",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-d76620ae96",
+              "title": "git commit",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-8f6e64c9d6",
+              "title": "git push",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-d065adf885",
+              "title": "git pull",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-3602fb487b",
+              "title": "Ветки: создание, переключение, слияние",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-0892470ef0",
+              "title": "Теги и версии",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-bbf77e9f66",
+              "title": "Markdown и README",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Работа с историей",
+          "topics": [
+            {
+              "id": "git-3ef3d527c2",
+              "title": "git checkout",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-3aaee4d22e",
+              "title": "git merge",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-9c1524948e",
+              "title": "git rebase",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-7652ed4e97",
+              "title": "git fetch",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-c00f3689e9",
+              "title": "git revert",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-a9781b8ff8",
+              "title": "git diff",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-13232f086b",
+              "title": "git clone",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-6a3b6a292a",
+              "title": "Merge conflicts",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-ac6bac16e5",
+              "title": "Перенос коммитов между ветками",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-3a905c8b09",
+              "title": "Что делает git pull",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Стратегии разработки",
+          "topics": [
+            {
+              "id": "git-bef46b15bb",
+              "title": "Git Flow",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-4ec8538eb4",
+              "title": "GitHub Flow",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-fbec780b73",
+              "title": "GitLab Flow",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-6751124316",
+              "title": "Trunk-based development",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Практический этап",
+          "topics": [
+            {
+              "id": "git-dc3c465c1a",
+              "title": "Создать личный учебный репозиторий",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-ec2164ae42",
+              "title": "Вести конспекты в Markdown",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "git-a06a110485",
+              "title": "Регулярно коммитить результаты обучения",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "order": "2",
+      "title": "Linux",
+      "module": 1,
+      "groups": [
+        {
+          "title": "Файлы и редакторы",
+          "topics": [
+            {
+              "id": "linux-74563e8a5a",
+              "title": "Файловая система и абсолютные пути",
+              "priority": "P0",
+              "lessonId": "linux-01",
+              "status": "overview"
+            },
+            {
+              "id": "linux-034778198a",
+              "title": "cd",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-90868ffdfa",
+              "title": "mkdir",
+              "priority": "P0",
+              "lessonId": "linux-03",
+              "status": "overview"
+            },
+            {
+              "id": "linux-52d70c1ac8",
+              "title": "rm и rm -rf: безопасное удаление",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f4d1f01938",
+              "title": "touch",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e6efbd8aed",
+              "title": "nano",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e1a58852a1",
+              "title": "vim",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ded8dae578",
+              "title": "find",
+              "priority": "P0",
+              "lessonId": "linux-08",
+              "status": "overview"
+            },
+            {
+              "id": "linux-d108e83386",
+              "title": "locate",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-80655da8d8",
+              "title": "tree",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-0fd5362bdc",
+              "title": "ln и символические ссылки",
+              "priority": "P0",
+              "lessonId": "linux-12",
+              "status": "overview"
+            },
+            {
+              "id": "linux-fc165ac761",
+              "title": "stat",
+              "priority": "P0",
+              "lessonId": "linux-06",
+              "status": "overview"
+            },
+            {
+              "id": "linux-971c419dd6",
+              "title": "file",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-a05447bf3e",
+              "title": "Копирование и перемещение",
+              "priority": "P0",
+              "lessonId": "linux-05",
+              "status": "overview"
+            }
+          ]
+        },
+        {
+          "title": "Права и пользователи",
+          "topics": [
+            {
+              "id": "linux-7e8d4925f2",
+              "title": "chmod и права 755 / 640",
+              "priority": "P0",
+              "lessonId": "linux-06",
+              "status": "overview"
+            },
+            {
+              "id": "linux-60e2c25374",
+              "title": "Пользователи, группы и UID",
+              "priority": "P0",
+              "lessonId": "linux-07",
+              "status": "overview"
+            },
+            {
+              "id": "linux-836c626d52",
+              "title": "sudo",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-a2e825442f",
+              "title": "Первичная настройка сервера",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-098606029d",
+              "title": "SSH-ключи вместо паролей",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-3b1bcd3375",
+              "title": "Root login и безопасное изменение SSH",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-352aa3ef1a",
+              "title": "ufw и iptables",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Потоки и обработка текста",
+          "topics": [
+            {
+              "id": "linux-685e99753d",
+              "title": "stdin, stdout, stderr",
+              "priority": "P0",
+              "lessonId": "linux-04",
+              "status": "overview"
+            },
+            {
+              "id": "linux-6805654435",
+              "title": "Конвейеры: pipe",
+              "priority": "P0",
+              "lessonId": "linux-10",
+              "status": "overview"
+            },
+            {
+              "id": "linux-65e890f71f",
+              "title": "Перенаправление > и >>",
+              "priority": "P0",
+              "lessonId": "linux-04",
+              "status": "overview"
+            },
+            {
+              "id": "linux-687af1c512",
+              "title": "Перенаправление 2>&1",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-6f99ebe407",
+              "title": "grep",
+              "priority": "P0",
+              "lessonId": "linux-09",
+              "status": "overview"
+            },
+            {
+              "id": "linux-c027a379a0",
+              "title": "awk",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-c15b7b735c",
+              "title": "sed",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-06e45e3843",
+              "title": "cut",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-98c4b8f6e2",
+              "title": "sort",
+              "priority": "P0",
+              "lessonId": "linux-10",
+              "status": "overview"
+            },
+            {
+              "id": "linux-42c53cdf8d",
+              "title": "uniq",
+              "priority": "P0",
+              "lessonId": "linux-10",
+              "status": "overview"
+            },
+            {
+              "id": "linux-146b5dae12",
+              "title": "wc",
+              "priority": "P0",
+              "lessonId": "linux-10",
+              "status": "overview"
+            },
+            {
+              "id": "linux-fd0c1c78c8",
+              "title": "xargs",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Окружение и автоматизация",
+          "topics": [
+            {
+              "id": "linux-73e0796402",
+              "title": "env и export",
+              "priority": "P0",
+              "lessonId": "linux-15",
+              "status": "overview"
+            },
+            {
+              "id": "linux-09bd6a353a",
+              "title": "PATH",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-fdc9feb9f7",
+              "title": ".bashrc, .bash_profile и .profile",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-91db98599d",
+              "title": "Bash: условия",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-5344f5d78e",
+              "title": "Bash: циклы",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-fa497c8bc7",
+              "title": "Bash: функции",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-47b9175f29",
+              "title": "Exit codes",
+              "priority": "P0",
+              "lessonId": "linux-14",
+              "status": "overview"
+            }
+          ]
+        },
+        {
+          "title": "Процессы и сигналы",
+          "topics": [
+            {
+              "id": "linux-394b783855",
+              "title": "ps aux и PID",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-c2b802e26e",
+              "title": "kill, SIGTERM и SIGKILL",
+              "priority": "P0",
+              "lessonId": "linux-13",
+              "status": "overview"
+            },
+            {
+              "id": "linux-ea6799e974",
+              "title": "SIGHUP, SIGINT, SIGUSR1 и SIGUSR2",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-7879ca85b0",
+              "title": "Состояния R, S, D, Z, T",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-7ea881a826",
+              "title": "Zombie-процессы",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-073a06811e",
+              "title": "Псевдофайловая система /proc",
+              "priority": "P0",
+              "lessonId": "linux-13",
+              "status": "overview"
+            },
+            {
+              "id": "linux-504cc2c208",
+              "title": "fork, exec и wait",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-8a89a83879",
+              "title": "nice и renice",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-4db0529073",
+              "title": "Фоновые процессы: &",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-79e792703b",
+              "title": "nohup и disown",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ec586f3e45",
+              "title": "screen и tmux",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Службы и изоляция",
+          "topics": [
+            {
+              "id": "linux-62f1df865a",
+              "title": "Загрузка Linux от включения до shell",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-0b08f8732c",
+              "title": "systemd и SysV init",
+              "priority": "P0",
+              "lessonId": "linux-17",
+              "status": "overview"
+            },
+            {
+              "id": "linux-8af7d35464",
+              "title": "Собственный systemd unit",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-630fa94a8a",
+              "title": "Зависимости systemd units",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-003404b1aa",
+              "title": "systemd timers и cron",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-de46350af1",
+              "title": "Автозапуск и перезапуск службы",
+              "priority": "P0",
+              "lessonId": "linux-17",
+              "status": "overview"
+            },
+            {
+              "id": "linux-3b393fb0ff",
+              "title": "cgroups: CPU и память",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ae1a756d4e",
+              "title": "Linux namespaces",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-61cf21b511",
+              "title": "OOM Killer и oom_score_adj",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Мониторинг ресурсов",
+          "topics": [
+            {
+              "id": "linux-61a1856f8e",
+              "title": "top и htop",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-6dd298f963",
+              "title": "Load average: 1, 5, 15 минут",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-84bf4c58a5",
+              "title": "CPU: us, sy, wa, si, id",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-92a71209e9",
+              "title": "free -h: available и free",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-12eb34ae7b",
+              "title": "RSS, VSZ и shared memory",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-fa2742c5e0",
+              "title": "Page cache",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-210dd62a81",
+              "title": "Swap",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Глубокая диагностика",
+          "topics": [
+            {
+              "id": "linux-86322f7534",
+              "title": "vmstat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-84dc8418bb",
+              "title": "iostat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-67fca1f363",
+              "title": "sar",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f6b57cd0d0",
+              "title": "dstat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e9e14036d2",
+              "title": "pidstat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-fd86b9f88a",
+              "title": "strace и ltrace",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-d79d656462",
+              "title": "perf top и perf record",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-efcae0d54d",
+              "title": "Flamegraphs",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-de345a45c6",
+              "title": "ss и netstat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f687e1517b",
+              "title": "iftop и nload",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Диски и журналы",
+          "topics": [
+            {
+              "id": "linux-48bb7d753d",
+              "title": "df и du",
+              "priority": "P0",
+              "lessonId": "linux-16",
+              "status": "overview"
+            },
+            {
+              "id": "linux-e3cc706ce3",
+              "title": "inode и No space left on device",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-d5e65133e8",
+              "title": "Файловые системы",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e85e5fad90",
+              "title": "mount и /etc/fstab",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f616e6d604",
+              "title": "LVM",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ec78fc6e5f",
+              "title": "RAID",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f6ea9c55f9",
+              "title": "journalctl",
+              "priority": "P0",
+              "lessonId": "linux-18",
+              "status": "overview"
+            },
+            {
+              "id": "linux-b107fab5e6",
+              "title": "syslog и /var/log",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ab9c5c84b1",
+              "title": "logrotate",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-de36dbf221",
+              "title": "Архивы и восстановление",
+              "priority": "P0",
+              "lessonId": "linux-11",
+              "status": "overview"
+            }
+          ]
+        },
+        {
+          "title": "SSH",
+          "topics": [
+            {
+              "id": "linux-e8b9f665f8",
+              "title": "ssh",
+              "priority": "P0",
+              "lessonId": "linux-19",
+              "status": "overview"
+            },
+            {
+              "id": "linux-214437a55f",
+              "title": "ssh-keygen",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-08a95fccd2",
+              "title": "ssh-copy-id",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-f34ce9d6d2",
+              "title": "~/.ssh/config",
+              "priority": "P0",
+              "lessonId": "linux-19",
+              "status": "overview"
+            },
+            {
+              "id": "linux-5008e9e38b",
+              "title": "SSH port forwarding",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-61541b484a",
+              "title": "scp",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-9cd1a8b7dd",
+              "title": "rsync",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Практический этап",
+          "topics": [
+            {
+              "id": "linux-94634b4dc0",
+              "title": "Регулярно работать в учебной Linux VM",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-3e08060195",
+              "title": "Создать пользователя и настроить sudo",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e67e9aed62",
+              "title": "Настроить SSH и firewall с резервным доступом",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-e9b9df4566",
+              "title": "Оформить скрипт как systemd service",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-35d69463f8",
+              "title": "Проверить restart после аварийного завершения в VM",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-b07c117533",
+              "title": "Развернуть frontend, backend и БД без Docker",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "linux-ad42be706f",
+              "title": "Собрать baseline audit сервера",
+              "priority": "P0",
+              "lessonId": "linux-20",
+              "status": "overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "order": "2.5",
+      "title": "Сети",
+      "module": 3,
+      "groups": [
+        {
+          "title": "Модель и протоколы",
+          "topics": [
+            {
+              "id": "network-476f12a567",
+              "title": "OSI: все 7 уровней, акцент на L3, L4, L7",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-e402cacd28",
+              "title": "TCP и UDP",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-05eceda642",
+              "title": "ICMP",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-f40b27d6b8",
+              "title": "HTTP",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-3ddc21b1ea",
+              "title": "DNS",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-dee67c9024",
+              "title": "TLS и SSL",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-102a215a4a",
+              "title": "TLS handshake",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-f9cacc7703",
+              "title": "SSH как сетевой протокол",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-0fbb7f7297",
+              "title": "ARP",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-107df601cd",
+              "title": "IP-адресация и маска подсети",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-f81f6e7d68",
+              "title": "Путь запроса от адреса в браузере до сервера",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Диагностика и настройка",
+          "topics": [
+            {
+              "id": "network-572982bbc4",
+              "title": "ping",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-54de62e551",
+              "title": "traceroute и mtr",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-5fe6a87977",
+              "title": "netstat и ss",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-624e32fc54",
+              "title": "telnet и curl",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-b1115f0b8d",
+              "title": "nc / netcat",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-e505230470",
+              "title": "nmap",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-196874c23b",
+              "title": "tcpdump",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-f6a85bb48b",
+              "title": "Wireshark",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-cc83ec3506",
+              "title": "iftop",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-5776a20522",
+              "title": "iptables",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Прокси и балансировка",
+          "topics": [
+            {
+              "id": "network-f2560cbce6",
+              "title": "Nginx",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "network-3a5f210ee9",
+              "title": "HAProxy",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "order": "3",
+      "title": "Docker",
+      "module": 5,
+      "groups": [
+        {
+          "title": "Архитектура",
+          "topics": [
+            {
+              "id": "docker-60fbcec40c",
+              "title": "Контейнеризация и виртуализация",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-2c1f1eebad",
+              "title": "Docker daemon",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-6d8fa72e1b",
+              "title": "Docker CLI",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-780122b500",
+              "title": "Docker API",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-c7763da0a9",
+              "title": "cgroups и namespaces в контейнерах",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-7eeadffd55",
+              "title": "Podman, Buildah и containerd",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Образы и Dockerfile",
+          "topics": [
+            {
+              "id": "docker-8e7f00cffd",
+              "title": "FROM",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-ad173e04d8",
+              "title": "RUN",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-a43fac8890",
+              "title": "COPY и ADD",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-9166d7e923",
+              "title": "WORKDIR",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-0e237d11e0",
+              "title": "ENV и ARG",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-4fb971f0e1",
+              "title": "EXPOSE",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-c7338ff0c1",
+              "title": "CMD и ENTRYPOINT",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-6eb0c61201",
+              "title": "USER",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-6c17605526",
+              "title": "Тегирование и версионирование образов",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-7f2ff0ecf3",
+              "title": "Контекст сборки и .dockerignore",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-075b2a8cfa",
+              "title": "Слои и кеширование",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-3669fbea03",
+              "title": "Размер и оптимизация образа",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-e8a35b652b",
+              "title": "Multi-stage build",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-438eaa0ac9",
+              "title": "Dockerfile best practices",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-845ba446ca",
+              "title": "Container registry",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Команды",
+          "topics": [
+            {
+              "id": "docker-b48577ef56",
+              "title": "docker build",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-57e5029c4a",
+              "title": "docker images",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-e11ac3bb4e",
+              "title": "docker pull",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-2fe2df6403",
+              "title": "docker push",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-fc96e5db58",
+              "title": "docker tag",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-7cfd82b0b7",
+              "title": "docker history",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-247f398fbc",
+              "title": "docker run",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-30faf94a5c",
+              "title": "docker ps",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-aa93975189",
+              "title": "docker stop",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-eec027039e",
+              "title": "docker logs",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-5f8253ea19",
+              "title": "docker exec",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-68dba07623",
+              "title": "docker network",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Сети и данные",
+          "topics": [
+            {
+              "id": "docker-2fa1981b4a",
+              "title": "bridge",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-86dd1cf451",
+              "title": "host",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-71f8e7976e",
+              "title": "none",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-543d99683c",
+              "title": "overlay",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-d1b6bc7bfb",
+              "title": "macvlan",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-cd28f4abd7",
+              "title": "Публикация портов",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-b9222b0daf",
+              "title": "Bind mounts",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-39c0ee03f2",
+              "title": "Volumes",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Compose и практика",
+          "topics": [
+            {
+              "id": "docker-3fa075e674",
+              "title": "Docker Compose: несколько сервисов",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-c68ad51958",
+              "title": "Контейнеризировать прежнее Linux-приложение",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-f1804f49c3",
+              "title": "Frontend + backend + БД + кеш + Nginx",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-441b3e9ee0",
+              "title": "Nginx со своим конфигом и статикой",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-5a5c47674b",
+              "title": "Prometheus + Grafana + Node Exporter в Compose",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "docker-9326a32bee",
+              "title": "cAdvisor для метрик контейнеров",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cicd",
+      "order": "4",
+      "title": "CI/CD",
+      "module": 11,
+      "groups": [
+        {
+          "title": "Методология",
+          "topics": [
+            {
+              "id": "cicd-7a302c3f9c",
+              "title": "Continuous Integration",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-6bac47cbb9",
+              "title": "Continuous Delivery",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-48918c9427",
+              "title": "Continuous Deployment",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-ef86458f7e",
+              "title": "Pipeline, stage, job",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-30bdbac22e",
+              "title": "Стратегии разработки и релиза",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-fd1f0ab6fd",
+              "title": "Docker и Ansible в pipeline",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-e6185cef46",
+              "title": "GitOps и его отличие от CI",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "GitLab CI: минимум и база",
+          "topics": [
+            {
+              "id": "cicd-587d266bb2",
+              "title": ".gitlab-ci.yml",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-09372a4183",
+              "title": "Build → Test → Deploy",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-d06a158d97",
+              "title": "only и rules",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-a263c31640",
+              "title": "variables: pipeline и job",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-6ade10871b",
+              "title": "CI/CD Variables и секреты",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-3dc52886d6",
+              "title": "artifacts",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-b03592806e",
+              "title": "cache",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-68383102ec",
+              "title": "before_script и after_script",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-997848b3d9",
+              "title": "Сборка и push в GitLab Registry",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-ac99b7bd0d",
+              "title": "environments",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-14e37aa0ec",
+              "title": "when: manual",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "GitLab CI: углубление",
+          "topics": [
+            {
+              "id": "cicd-edb0489b23",
+              "title": "needs",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-2b781ff8e3",
+              "title": "extends",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-422ba3bf1a",
+              "title": "YAML anchors",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-d3ecb0d890",
+              "title": "include",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-dae36c4d19",
+              "title": "trigger и multi-project pipelines",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-dd0b81b54a",
+              "title": "GitLab Runner: установка и настройка",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-8e7ece41ef",
+              "title": "Runner executors: shell, docker, kubernetes",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Jenkins: минимум и база",
+          "topics": [
+            {
+              "id": "cicd-0991133c93",
+              "title": "Controller и agents (в PDF: Master / Agent)",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-9cf2da2254",
+              "title": "Shell step и build log",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-92db85905a",
+              "title": "Build triggers: вручную, webhook, расписание",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-0c2c5c506c",
+              "title": "Jenkinsfile",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-27433ba64c",
+              "title": "Declarative pipeline: agent, stages, stage, steps",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-e699e7fb4e",
+              "title": "post: success, failure, always",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-c6e454d960",
+              "title": "environment",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-dd097a2297",
+              "title": "Credentials",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-f1f1425b65",
+              "title": "parameters",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-b470e10992",
+              "title": "Git webhooks",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Jenkins: углубление",
+          "topics": [
+            {
+              "id": "cicd-a5e77c5bc2",
+              "title": "Scripted pipelines и Groovy",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-a724612d00",
+              "title": "Shared Libraries",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-8dc1b51b23",
+              "title": "Параллельные стадии",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-30603fa9e0",
+              "title": "when",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-37f804cb2a",
+              "title": "input и ручное подтверждение",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-41e545ffab",
+              "title": "Multibranch pipeline",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-b8f78137bf",
+              "title": "Docker agents для чистой сборки",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Практический этап",
+          "topics": [
+            {
+              "id": "cicd-f1dd8fd96f",
+              "title": "Pipeline: собрать образ, выполнить линтер, обновить контейнер",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-d68640f0bd",
+              "title": "Dev, staging и prod с ручным подтверждением prod",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-377f8c9ddb",
+              "title": "Передача артефактов и кеширование зависимостей",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-d251abed47",
+              "title": "Общие CI-шаблоны для Python, Node.js и Go",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cicd-d239236607",
+              "title": "Спроектировать и объяснить свой pipeline",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ansible",
+      "order": "5",
+      "title": "Ansible",
+      "module": 8,
+      "groups": [
+        {
+          "title": "Фундамент",
+          "topics": [
+            {
+              "id": "ansible-5cc8c5dd39",
+              "title": "Agentless: SSH и Python на целевой машине",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-cfc14da60c",
+              "title": "Декларативная конфигурация",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-3c7692c5ba",
+              "title": "Идемпотентность",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-56af2ff9b0",
+              "title": "Inventory: INI и YAML",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-9e3a4c5364",
+              "title": "SSH-подключение",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-1bb4a438ae",
+              "title": "Ad hoc команды",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Playbooks и модули",
+          "topics": [
+            {
+              "id": "ansible-e81cf4d633",
+              "title": "Структура playbook",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-38c6bbc94f",
+              "title": "Модули apt, yum, copy, template, file, service, user, docker_container, git",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-362f233bfd",
+              "title": "Handlers",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-c7787911f5",
+              "title": "Переменные и их приоритеты",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-aeff1bc997",
+              "title": "Facts",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-30603fa9e0",
+              "title": "when",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-1df823e482",
+              "title": "loop",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-234de7ecd5",
+              "title": "Jinja2 templates и .j2",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Роли и практика",
+          "topics": [
+            {
+              "id": "ansible-40c20213e1",
+              "title": "Структура роли",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-e430f16654",
+              "title": "Переиспользование и тестирование ролей",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-c171ebe560",
+              "title": "Написать playbook",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "ansible-cc745a74e0",
+              "title": "Написать роль",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Защита данных",
+          "topics": [
+            {
+              "id": "ansible-b3300b2a5e",
+              "title": "Ansible Vault",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "order": "6",
+      "title": "Kubernetes",
+      "module": 9,
+      "groups": [
+        {
+          "title": "Архитектура",
+          "topics": [
+            {
+              "id": "kubernetes-e1aeebb529",
+              "title": "Control plane и worker nodes",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-f9a2bb7f12",
+              "title": "API server",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-68b23659ff",
+              "title": "etcd",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-cdcb4d8493",
+              "title": "Scheduler",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-e18afa00f3",
+              "title": "Controller manager",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-92bbda79a0",
+              "title": "Cloud controller manager",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-c44d57680b",
+              "title": "kubelet",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-06515d1da0",
+              "title": "Container runtime",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-3a61c8b612",
+              "title": "kube-proxy",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-492c991fcf",
+              "title": "Почему Pod — минимальная единица",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Развёртывание кластера",
+          "topics": [
+            {
+              "id": "kubernetes-b14a8154a0",
+              "title": "kubeadm",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-f8905c1ffe",
+              "title": "Kubespray",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-cbac79cd8b",
+              "title": "Managed Kubernetes",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-43b60b6a12",
+              "title": "Minikube",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-e00ac23f2a",
+              "title": "Kind",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-307c6a8fef",
+              "title": "k3d",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Сущности и команды",
+          "topics": [
+            {
+              "id": "kubernetes-4baeaee2c8",
+              "title": "kubectl",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-eb8e24a796",
+              "title": "Pod",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-327a55f82d",
+              "title": "Deployment",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-7f4743c43e",
+              "title": "DaemonSet",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-2cc9346357",
+              "title": "StatefulSet",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-a4789d0962",
+              "title": "ConfigMap",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-f4e7a8740d",
+              "title": "Secret",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-30c8cb83b9",
+              "title": "Job",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-99a3edf96c",
+              "title": "CronJob",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Сеть",
+          "topics": [
+            {
+              "id": "kubernetes-fceb0aab58",
+              "title": "CNI plugins",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-896871e5cf",
+              "title": "kube-proxy и сеть на уровне node",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-da56eab1c6",
+              "title": "CoreDNS",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-0eed6ef906",
+              "title": "Service и типы сервисов",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-92096d78df",
+              "title": "Ingress",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-203931e1db",
+              "title": "Ingress controller",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-aa7d5a57f1",
+              "title": "NetworkPolicy",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-ae60edb1d0",
+              "title": "CNI configuration",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Хранилище",
+          "topics": [
+            {
+              "id": "kubernetes-0b4b913abb",
+              "title": "PersistentVolume (PV)",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-eb0e7a5589",
+              "title": "PersistentVolumeClaim (PVC)",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-50501fea26",
+              "title": "StorageClass",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-d0eb360ad7",
+              "title": "Access modes",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Helm",
+          "topics": [
+            {
+              "id": "kubernetes-8610e3e26d",
+              "title": "Charts",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-b1564f6b15",
+              "title": "Values",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-f25b700ed9",
+              "title": "Templates",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-719334e037",
+              "title": "Команды Helm",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-12d6edcc72",
+              "title": "Values для dev и prod",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-e857652c36",
+              "title": "Разные namespaces",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Развёртывание приложения",
+          "topics": [
+            {
+              "id": "kubernetes-bcce72c3c4",
+              "title": "Написать Deployment + Service + ConfigMap вручную",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-d1da365b32",
+              "title": "RollingUpdate",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-f28daee2c0",
+              "title": "Rollback",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-2bfb95fa5c",
+              "title": "Масштабирование реплик",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-7de7bab403",
+              "title": "Liveness probe",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-d44e029c57",
+              "title": "Readiness probe",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-65faa7ac21",
+              "title": "Frontend + backend + PostgreSQL",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-1e519d917d",
+              "title": "Свой Helm chart: replicas, image tag, resource limits, ingress host",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Продвинутые направления",
+          "topics": [
+            {
+              "id": "kubernetes-3e48e290f2",
+              "title": "RBAC",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-a0f5625c7f",
+              "title": "HPA",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-ff35cf75d1",
+              "title": "Affinity и anti-affinity",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-ef082442b3",
+              "title": "Операторы",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-99e98026dd",
+              "title": "Service mesh: Istio и Linkerd",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-13affca872",
+              "title": "Backup и restore etcd",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-ab2f370a77",
+              "title": "Multi-cluster стратегии",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-56bb2a566b",
+              "title": "Troubleshooting на уровне кластера",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "kubernetes-28da093b67",
+              "title": "GitOps: Argo CD и Flux",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "order": "7.1",
+      "title": "Базы данных",
+      "module": 6,
+      "groups": [
+        {
+          "title": "PostgreSQL",
+          "topics": [
+            {
+              "id": "databases-4660711781",
+              "title": "Установка и базовая настройка PostgreSQL",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-252732198b",
+              "title": "pg_hba.conf",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-0c32dd5614",
+              "title": "postgresql.conf",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-92a5e42fea",
+              "title": "Backup и restore базы",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-bca2d7ed61",
+              "title": "Репликация",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-8ac37d3169",
+              "title": "Мониторинг базы",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-92e61bf6e5",
+              "title": "SQL: SELECT, INSERT, CREATE TABLE, GRANT",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Обзор",
+          "topics": [
+            {
+              "id": "databases-dbd740aedd",
+              "title": "Redis и кеширование",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-f0c6acff24",
+              "title": "MongoDB",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "databases-8b3bb4505a",
+              "title": "ClickHouse",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monitoring",
+      "order": "7.2",
+      "title": "Мониторинг",
+      "module": 13,
+      "groups": [
+        {
+          "title": "Prometheus",
+          "topics": [
+            {
+              "id": "monitoring-4e829e5c31",
+              "title": "Pull model",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-1e89a3044f",
+              "title": "Типы метрик: counter, gauge и другие",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-d3c81ee1f2",
+              "title": "PromQL",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-5de4106154",
+              "title": "Exporters",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-a86f920cfc",
+              "title": "Alertmanager",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Grafana и методы",
+          "topics": [
+            {
+              "id": "monitoring-65fbf579fa",
+              "title": "Источники данных Grafana",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-197565b747",
+              "title": "Dashboards",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-ce40131b31",
+              "title": "Dashboard variables",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-73a1a5ff1e",
+              "title": "Четыре золотых сигнала",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-14a15eb4cd",
+              "title": "USE method",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "monitoring-113dde61e3",
+              "title": "RED method",
+              "priority": "P0",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "order": "7.3",
+      "title": "Централизованные логи",
+      "module": 13,
+      "groups": [
+        {
+          "title": "Хранение и анализ",
+          "topics": [
+            {
+              "id": "logs-85bb5d88d7",
+              "title": "Elasticsearch",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-6fa3d7b822",
+              "title": "Logstash",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-b0cb2d3d30",
+              "title": "Kibana",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-2c0c131bdf",
+              "title": "ELK stack",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-5eb5127957",
+              "title": "Loki + Grafana",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        },
+        {
+          "title": "Источники и сборщики",
+          "topics": [
+            {
+              "id": "logs-7419b36ee5",
+              "title": "Файловые логи серверов",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-ca30812d9b",
+              "title": "stdout Kubernetes Pods",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-8a664cef78",
+              "title": "Fluentd",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-da851c09d4",
+              "title": "Filebeat",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "logs-5d8e155301",
+              "title": "Fluent Bit",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "order": "7.4",
+      "title": "Облака",
+      "module": 7,
+      "groups": [
+        {
+          "title": "Концепции",
+          "topics": [
+            {
+              "id": "cloud-c1248ae986",
+              "title": "IaaS, PaaS, SaaS",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-985e689e27",
+              "title": "Виртуальная машина в облаке и SSH",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-c28b69d39f",
+              "title": "VPC",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-b9ed1ccda0",
+              "title": "Подсети",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-2a196f03b5",
+              "title": "Security groups",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-02b9ebc9f7",
+              "title": "S3 object storage",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-c6e1342802",
+              "title": "Managed databases",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-cbac79cd8b",
+              "title": "Managed Kubernetes",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "cloud-ce4f9bcf31",
+              "title": "Российские и международные cloud providers",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queues",
+      "order": "7.5",
+      "title": "Очереди сообщений",
+      "module": 6,
+      "groups": [
+        {
+          "title": "Kafka и RabbitMQ",
+          "topics": [
+            {
+              "id": "queues-48b262fe0d",
+              "title": "Асинхронное взаимодействие микросервисов",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-b6ab39b73b",
+              "title": "Kafka",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-aa974d65fd",
+              "title": "RabbitMQ",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-3409481e1b",
+              "title": "Брокер",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-3b5ecfb35c",
+              "title": "Топик",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-fab17bef7c",
+              "title": "Партиции",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-61ac1651c5",
+              "title": "Оффсеты",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-c3609a14ea",
+              "title": "Продюсеры",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-c33560077f",
+              "title": "Консьюмеры",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-84320bfc95",
+              "title": "Репликация сообщений",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-e1f533bd57",
+              "title": "Consumer groups",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "queues-89938468c9",
+              "title": "Различия модели хранения и доставки",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "order": "7.6",
+      "title": "Terraform",
+      "module": 7,
+      "groups": [
+        {
+          "title": "Infrastructure as Code",
+          "topics": [
+            {
+              "id": "terraform-7ceee3f361",
+              "title": "Provider",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-021493f340",
+              "title": "Resource",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-a725020675",
+              "title": "State",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-ae2f98a099",
+              "title": "Plan",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-b8ff028929",
+              "title": "Module",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-e758ca6456",
+              "title": "Backend",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-cfea419c3b",
+              "title": "Apply",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "terraform-71924c9a6e",
+              "title": "Создание инфраструктуры через provider",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitops",
+      "order": "7.7",
+      "title": "GitOps: Argo CD",
+      "module": 12,
+      "groups": [
+        {
+          "title": "Декларативная доставка",
+          "topics": [
+            {
+              "id": "gitops-dc6f5e9ddc",
+              "title": "Git как источник желаемого состояния",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-b4c4f63ecf",
+              "title": "Установка Argo CD",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-b24e211f5c",
+              "title": "Подключение Git repository",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-9fd51557ef",
+              "title": "Deployment через Argo CD",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-90c08981dd",
+              "title": "App of Apps",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-19989002e3",
+              "title": "Helm charts через Argo CD",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "gitops-889e1c2f52",
+              "title": "Flux",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "order": "7.8",
+      "title": "Vault",
+      "module": 14,
+      "groups": [
+        {
+          "title": "Управление секретами",
+          "topics": [
+            {
+              "id": "vault-2d9e406e20",
+              "title": "Назначение Vault",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "vault-60bfa25c10",
+              "title": "KV secret engine",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "vault-59c4d13730",
+              "title": "Базовые команды Vault",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "vault-4b7bf7e42e",
+              "title": "Auth methods",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            },
+            {
+              "id": "vault-c508e65eb4",
+              "title": "Жизненный цикл паролей, ключей и токенов",
+              "priority": "P1",
+              "lessonId": null,
+              "status": "planned"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
