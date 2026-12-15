@@ -1,6 +1,6 @@
 {
   "name": "devops-academy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/write-build-info.mjs",
+    "build": "tsc --noEmit && node scripts/prepare-system-assets.mjs && vite build && node scripts/write-build-info.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -16,30 +16,34 @@
     "verify:build": "node scripts/verify-build.mjs",
     "verify:secrets": "node scripts/verify-secrets.mjs",
     "verify:site": "node scripts/verify-site.mjs",
-    "check": "npm run verify:secrets && npm run validate:content && npm test && npm run build && npm run verify:build"
+    "check": "npm run verify:secrets && npm run validate:content && npm run test:workspace && npm test && npm run build && npm run verify:build",
+    "test:workspace": "python3 -m unittest discover -s tests -p '*workspace_test.py'"
   },
   "dependencies": {
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
-    "dexie": "^4.4.7",
-    "dexie-react-hooks": "^4.4.0",
-    "zod": "^4.6.7",
-    "lucide-react": "^1.91.0"
+    "sql.js": "^1.17.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^6.3.1",
-    "@tailwindcss/vite": "^4.3.5",
+    "fake-indexeddb": "^6.2.9",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2",
-    "tsx": "^4.23.15",
-    "@playwright/test": "^1.66.0",
-    "fake-indexeddb": "^6.2.9"
+    "vitest": "^5.1.2"
   }
 }

@@ -10,3 +10,6 @@ test-results/
 !.env.example
 assets/
 .DS_Store
+# Generated from the locked sql.js dependency before each build.
+public/runtime/sql-wasm.wasm
+public/runtime/sql.js-LICENSE.txt

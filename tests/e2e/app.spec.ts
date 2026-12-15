@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { course } from "../../apps/web/data";
 test("home, roadmap and available curriculum", async ({ page }) => {
-  await page.goto("./");
+  await page.goto("./#/devops");
   await expect(
     page.getByRole("heading", { name: "Ваш первый шаг в DevOps" }),
   ).toBeVisible();
@@ -111,7 +111,7 @@ test("diagnostic reaches recommendation", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Занятие завершено" }),
   ).toBeVisible();
-  await page.goto("./");
+  await page.goto("./#/devops");
   await expect(
     page.getByRole("link", { name: "Продолжить обучение" }),
   ).toBeVisible();
@@ -284,7 +284,7 @@ test("all pages fit the viewport in both themes and render without errors", asyn
   await page.goto("./#/settings");
   await page.getByRole("button", { name: "Тёмная", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.goto("./");
+  await page.goto("./#/devops");
   mkdirSync(".local/qa", { recursive: true });
   await page.screenshot({
     path: `.local/qa/${testInfo.project.name}-dark.png`,
@@ -294,7 +294,7 @@ test("all pages fit the viewport in both themes and render without errors", asyn
   await page.goto("./#/settings");
   await page.getByRole("button", { name: "Светлая", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.goto("./");
+  await page.goto("./#/devops");
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: `.local/qa/${testInfo.project.name}-home.png`,

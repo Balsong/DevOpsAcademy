@@ -95,3 +95,22 @@ if (
 console.log(
   `Validated: ${course.modules.length} modules, ${course.lessons.length} lessons, ${course.labs.length} labs/incidents, ${course.cards.length} cards.`,
 );
+
+const { systemCourse } = await import("../apps/web/system/data");
+const sdIds = systemCourse.lessons.map((l) => l.id);
+if (new Set(sdIds).size !== sdIds.length)
+  throw Error("Duplicate System Design lessons");
+for (const module of systemCourse.modules) {
+  const group = systemCourse.lessons.filter((l) => l.module === module.id);
+  if (!group.length || !systemCourse.labs.some((l) => l.module === module.id))
+    throw Error("Missing System Design module practice");
+}
+if (
+  !systemCourse.lessons.every((l) =>
+    systemCourse.modules.some((m) => m.id === l.module),
+  )
+)
+  throw Error("Invalid System Design module");
+console.log(
+  `Independent System Design: ${sdIds.length} lessons, ${systemCourse.labs.length} local labs, ${systemCourse.cases.length} cases.`,
+);

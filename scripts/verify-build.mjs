@@ -43,6 +43,26 @@ assert.ok(
   ),
   "Font absent from offline precache",
 );
+for (const asset of [
+  "runtime/sql-wasm.wasm",
+  "labs/system-design/workspace.zip",
+]) {
+  assert.ok(
+    existsSync(join(root, asset)),
+    `Missing offline course asset: ${asset}`,
+  );
+  assert.ok(
+    readFileSync(join(root, "sw.js"), "utf8").includes(asset),
+    `Course asset absent from precache: ${asset}`,
+  );
+}
+assert.equal(
+  readFileSync(join(root, "runtime/sql-wasm.wasm"))
+    .subarray(0, 4)
+    .toString("hex"),
+  "0061736d",
+  "Invalid SQLite WASM",
+);
 assert.ok(index.includes(`${base}assets/`), "Vite JS/CSS base is incorrect");
 let count = 0;
 function inspect(dir) {

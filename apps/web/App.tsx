@@ -49,8 +49,9 @@ import {
   TerminalPage,
 } from "./pages/Practice";
 import { SettingsPage } from "./pages/Settings";
+import { CourseHub, SystemCourse } from "./system/Pages";
 const navigation = [
-  { to: "/", label: "Сегодня", icon: House },
+  { to: "/devops", label: "Сегодня", icon: House },
   { to: "/roadmap", label: "Карта развития", icon: Map },
   { to: "/learn", label: "Уроки", icon: BookOpen },
   { to: "/practice", label: "Практика", icon: Terminal },
@@ -69,6 +70,55 @@ function Shell() {
   const [help, setHelp] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const location = useLocation();
+  const isSystem = location.pathname.startsWith("/system-design");
+  const activeNavigation = isSystem
+    ? [
+        { to: "/system-design", label: "Главная курса", icon: House },
+        {
+          to: "/system-design/roadmap",
+          label: "Программа и навыки",
+          icon: Map,
+        },
+        { to: "/system-design/labs", label: "Лаборатории", icon: Terminal },
+        {
+          to: "/system-design/trainers",
+          label: "Тренажёры",
+          icon: PanelsTopLeft,
+        },
+        {
+          to: "/system-design/cases",
+          label: "Архитектурные кейсы",
+          icon: BookOpen,
+        },
+        {
+          to: "/system-design/project",
+          label: "Сквозной проект",
+          icon: ListTodo,
+        },
+        { to: "/system-design/cards", label: "Карточки", icon: Layers },
+        { to: "/system-design/glossary", label: "Словарь", icon: FileText },
+        {
+          to: "/system-design/interview",
+          label: "Собеседование",
+          icon: GraduationCap,
+        },
+        {
+          to: "/system-design/progress",
+          label: "Прогресс",
+          icon: ChartNoAxesCombined,
+        },
+        {
+          to: "/system-design/assessment",
+          label: "Аттестация",
+          icon: ShieldAlert,
+        },
+        {
+          to: "/system-design/backup",
+          label: "Резервная копия",
+          icon: Settings,
+        },
+      ]
+    : navigation;
   const preferences = useLiveQuery(() => db.settings.get("preferences"));
   const {
     offlineReady: [offlineReady],
@@ -140,11 +190,15 @@ function Shell() {
           </span>
         </Link>
         <nav aria-label="Основная навигация">
-          {navigation.map(({ to, label, icon: Icon }, i) => (
+          <Link to="/" className="course-switch">
+            <BookOpen size={19} />
+            Выбрать курс
+          </Link>
+          {activeNavigation.map(({ to, label, icon: Icon }, i) => (
             <NavLink
               key={to}
               to={to}
-              end={to === "/"}
+              end={to === "/devops" || to === "/system-design"}
               className={({ isActive }) =>
                 `${isActive ? "active" : ""} ${i === 6 || i === 11 ? "nav-break" : ""}`
               }
@@ -174,11 +228,20 @@ function Shell() {
       </aside>
       <div className="workspace">
         <div className="topbar">
-          <span>Ваш путь в DevOps</span>
+          <span>
+            {isSystem
+              ? "System Design & Software Engineering"
+              : location.pathname === "/"
+                ? "Образовательные курсы"
+                : "Ваш путь в DevOps"}
+          </span>
           <div>
             <span className="local-indicator" />
             {offlineReady ? "Доступно офлайн" : "Локальный прогресс"}
-            <Link to="/settings" aria-label="Настройки">
+            <Link
+              to={isSystem ? "/system-design/backup" : "/settings"}
+              aria-label="Настройки"
+            >
               <Settings size={17} />
             </Link>
           </div>
@@ -196,7 +259,9 @@ function Shell() {
         )}
         <main id="main" tabIndex={-1}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<CourseHub />} />
+            <Route path="/devops" element={<HomePage />} />
+            <Route path="/system-design/*" element={<SystemCourse />} />
             <Route path="/roadmap" element={<RoadmapPage />} />
             <Route path="/learn" element={<LearnPage />} />
             <Route
@@ -245,14 +310,33 @@ function Shell() {
         </footer>
       </div>
       <nav className="bottom-nav" aria-label="Мобильная навигация">
-        {[navigation[0], navigation[1], navigation[3], navigation[8]].map(
-          ({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} end={to === "/"}>
-              <Icon size={21} />
-              <span>{label === "Карта развития" ? "Карта" : label}</span>
-            </NavLink>
-          ),
-        )}
+        {(isSystem
+          ? [
+              activeNavigation[0],
+              activeNavigation[1],
+              activeNavigation[2],
+              activeNavigation[6],
+            ]
+          : [navigation[0], navigation[1], navigation[3], navigation[8]]
+        ).map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === "/devops" || to === "/system-design"}
+          >
+            <Icon size={21} />
+            <span>
+              {(
+                {
+                  "Карта развития": "Карта",
+                  "Главная курса": "Курс",
+                  "Программа и навыки": "Карта",
+                  Лаборатории: "Практика",
+                } as Record<string, string>
+              )[label] ?? label}
+            </span>
+          </NavLink>
+        ))}
         <button onClick={() => setMenu(!menu)} aria-label="Все разделы">
           <Menu size={21} />
           <span>Ещё</span>
@@ -281,9 +365,17 @@ function Shell() {
               настоящий Ubuntu и рабочие задачи.
             </p>
             <ol>
-              <li>Проверьте основы во входной диагностике.</li>
+              <li>
+                {isSystem
+                  ? "Начните с основ CS и Python в программе курса."
+                  : "Проверьте основы во входной диагностике."}
+              </li>
               <li>Пройдите урок и проверьте себя.</li>
-              <li>Подключите агент и выполните лабораторию.</li>
+              <li>
+                {isSystem
+                  ? "Скачайте учебный комплект, выполните лабораторию на компьютере и сохраните фактический результат."
+                  : "Подключите агент и выполните лабораторию."}
+              </li>
               <li>Возвращайтесь к карточкам, когда придёт время.</li>
             </ol>
             <p className="muted">

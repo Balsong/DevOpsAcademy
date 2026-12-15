@@ -42,6 +42,8 @@ for (let attempt = 0; attempt < 12; attempt++) {
       ...manifest.icons.map((i) => i.src),
       "sw.js",
       "fonts/golos-text-variable.ttf",
+      "runtime/sql-wasm.wasm",
+      "labs/system-design/workspace.zip",
     ]) {
       const url = new URL(ref, site);
       assert.equal(url.origin, site.origin);
@@ -49,7 +51,23 @@ for (let attempt = 0; attempt < 12; attempt++) {
         url.pathname.startsWith(site.pathname),
         `Resource escapes site: ${ref}`,
       );
-      await get(url);
+      const response = await get(url);
+      if (ref.endsWith(".wasm")) {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        assert.deepEqual(
+          [...bytes.slice(0, 4)],
+          [0, 97, 115, 109],
+          "Published SQLite WASM missing",
+        );
+      }
+      if (ref.endsWith(".zip")) {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        assert.deepEqual(
+          [...bytes.slice(0, 2)],
+          [80, 75],
+          "Published lab ZIP missing",
+        );
+      }
     }
     console.log(
       `Published site passed: ${site.href}; HTML, JS, CSS, manifest, icons, font and service worker return HTTP 200.`,

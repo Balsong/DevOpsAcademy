@@ -19,6 +19,10 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: "system-design-content",
+              test: /content[\\/]system-design[\\/]catalog\.json/,
+            },
+            {
               name: "curriculum-content",
               test: /content[\\/]curriculum[\\/]catalog\.json/,
             },
@@ -71,7 +75,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,json,ttf,webmanifest}"],
+        globPatterns: [
+          "**/*.{js,css,html,svg,png,json,ttf,webmanifest,wasm,zip}",
+        ],
         navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
       },
