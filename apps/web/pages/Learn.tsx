@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
   ArrowDownToLine,
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   Check,
@@ -22,7 +23,7 @@ import {
   lessonAreaLabel,
 } from "../data";
 import { db, saveAnswer, saveQuizAnswer } from "../storage";
-import { Back, Empty, Meter, PageTitle, Row } from "../ui";
+import { Back, Empty, LessonNavigation, Meter, PageTitle, Row } from "../ui";
 import { useAgent } from "../agent";
 import { NoteEditor } from "./Library";
 import { recommendLesson } from "../learning";
@@ -449,22 +450,54 @@ export function LearnPage() {
 }
 export function LessonPage() {
   const { id } = useParams();
+  const [params, setParams] = useSearchParams();
   const lesson = lessons.find((l) => l.id === id);
   const progress = useLiveQuery(() => db.progress.get(id ?? ""), [id]);
   const [selected, setSelected] = useState<number>();
   const [result, setResult] = useState<boolean>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const savedStep = Math.min(progress?.step ?? 0, 3);
+  const requestedStep = params.get("step");
+  const parsedStep = requestedStep === null ? NaN : Number(requestedStep);
+  const step =
+    Number.isInteger(parsedStep) && parsedStep >= 0 && parsedStep <= savedStep
+      ? parsedStep
+      : savedStep;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [step]);
   if (!lesson)
     return (
       <Empty>
         Урок не найден. <Link to="/learn">Откройте список уроков.</Link>
       </Empty>
     );
-  const step = Math.min(progress?.step ?? 0, 3);
-  const next = lessons[lessons.indexOf(lesson) + 1];
+  const index = lessons.indexOf(lesson);
+  const previous = lessons[index - 1];
+  const next = lessons[index + 1];
+  const quizPassed = Boolean(progress?.completed);
+  const selectedAnswer = quizPassed ? lesson.quiz.answer : selected;
   const related = practiceLabs.find((l) => l.prerequisite === lesson.id);
+  function viewStep(value: number) {
+    const updated = new URLSearchParams(params);
+    if (value === savedStep) updated.delete("step");
+    else updated.set("step", String(value));
+    setParams(updated);
+    setError("");
+  }
+  function resumeSavedStep() {
+    if (!params.has("step")) return;
+    const updated = new URLSearchParams(params);
+    updated.delete("step");
+    setParams(updated, { replace: true });
+  }
   async function advance() {
+    if (step < savedStep) {
+      viewStep(step + 1);
+      return;
+    }
+    resumeSavedStep();
     setBusy(true);
     try {
       await db.transaction("rw", db.progress, async () => {
@@ -486,6 +519,7 @@ export function LessonPage() {
   }
   async function answer() {
     if (selected === undefined) return;
+    resumeSavedStep();
     setBusy(true);
     try {
       const correct = selected === lesson!.quiz.answer;
@@ -507,6 +541,19 @@ export function LessonPage() {
   return (
     <div className="reading-width">
       <Back />
+      <LessonNavigation
+        label="Другие уроки — начало"
+        previous={
+          previous
+            ? { to: `/lesson/${previous.id}?step=0`, title: previous.title }
+            : undefined
+        }
+        next={
+          next
+            ? { to: `/lesson/${next.id}?step=0`, title: next.title }
+            : undefined
+        }
+      />
       <div className="lesson-meta">
         <span>
           Модуль {String(lesson.module).padStart(2, "0")} ·{" "}
@@ -533,13 +580,20 @@ export function LessonPage() {
           ))}
         </div>
       )}
-      <div className="step-tabs">
+      <nav className="step-tabs" aria-label="Шаги урока">
         {["Теория", "Команда", "Проверка", "Итог"].map((s, i) => (
-          <span key={s} className={step === i ? "active" : ""}>
+          <button
+            key={s}
+            type="button"
+            className={step === i ? "active" : ""}
+            disabled={i > savedStep || busy}
+            aria-current={step === i ? "step" : undefined}
+            onClick={() => viewStep(i)}
+          >
             {i + 1}. {s}
-          </span>
+          </button>
         ))}
-      </div>
+      </nav>
       {step === 0 && (
         <article className="lesson-body panel">
           <h2>📘 [ТЕОРИЯ]</h2>
@@ -625,18 +679,24 @@ export function LessonPage() {
             {lesson.quiz.options.map((o, i) => (
               <button
                 key={o}
-                className={selected === i ? "selected" : ""}
-                aria-pressed={selected === i}
-                disabled={result !== undefined}
+                className={selectedAnswer === i ? "selected" : ""}
+                aria-pressed={selectedAnswer === i}
+                disabled={quizPassed || result !== undefined}
                 onClick={() => setSelected(i)}
               >
                 <span>{i + 1}</span>
                 {o}
-                {selected === i && <Check size={18} />}
+                {selectedAnswer === i && <Check size={18} />}
               </button>
             ))}
           </div>
-          {result === false && (
+          {quizPassed && (
+            <div className="feedback">
+              <h3>Проверка уже пройдена</h3>
+              <p>{lesson.quiz.explanation}</p>
+            </div>
+          )}
+          {!quizPassed && result === false && (
             <div className="feedback warning">
               <h3>Попробуйте ещё раз</h3>
               <p>{lesson.quiz.explanation}</p>
@@ -652,7 +712,7 @@ export function LessonPage() {
               </button>
             </div>
           )}
-          {result === undefined && (
+          {!quizPassed && result === undefined && (
             <button
               className="button primary"
               disabled={selected === undefined || busy}
@@ -719,9 +779,23 @@ export function LessonPage() {
           {error}
         </p>
       )}
-      {step < 2 && (
-        <div className="lesson-actions">
-          <span className="muted">Сохраняем после каждого шага</span>
+      <div className="lesson-actions">
+        {step > 0 && (
+          <button
+            className="button secondary"
+            disabled={busy}
+            onClick={() => viewStep(step - 1)}
+          >
+            <ArrowLeft size={18} />
+            Назад
+          </button>
+        )}
+        <span className="muted">
+          {step < savedStep
+            ? "Повторение — прогресс сохранён"
+            : "Сохраняем после каждого шага"}
+        </span>
+        {step < 2 && (
           <button
             className="button primary"
             disabled={busy}
@@ -730,8 +804,27 @@ export function LessonPage() {
             Далее
             <ArrowRight size={18} />
           </button>
-        </div>
-      )}
+        )}
+        {step === 2 && quizPassed && (
+          <button className="button primary" onClick={() => viewStep(3)}>
+            К итогу
+            <ArrowRight size={18} />
+          </button>
+        )}
+      </div>
+      <LessonNavigation
+        label="Другие уроки — конец"
+        previous={
+          previous
+            ? { to: `/lesson/${previous.id}?step=0`, title: previous.title }
+            : undefined
+        }
+        next={
+          next
+            ? { to: `/lesson/${next.id}?step=0`, title: next.title }
+            : undefined
+        }
+      />
     </div>
   );
 }

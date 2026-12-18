@@ -3,7 +3,7 @@ import { Link, Route, Routes, useParams, useLocation } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowRight, BookOpen, Terminal, Network } from "lucide-react";
 import { z } from "zod";
-import { PageTitle, Row, Meter, Back, Empty } from "../ui";
+import { PageTitle, Row, Meter, Back, Empty, LessonNavigation } from "../ui";
 import { download } from "../storage";
 import { course } from "../data";
 import {
@@ -355,10 +355,20 @@ function Lesson() {
       </Empty>
     );
   const idx = c.lessons.indexOf(l),
+    previous = c.lessons[idx - 1],
     next = c.lessons[idx + 1];
+  const neighbors = {
+    previous: previous
+      ? { to: `${base}/lesson/${previous.id}`, title: previous.title }
+      : undefined,
+    next: next
+      ? { to: `${base}/lesson/${next.id}`, title: next.title }
+      : undefined,
+  };
   return (
     <>
       <Back to={base + "/roadmap"}>К программе System Design</Back>
+      <LessonNavigation label="Другие уроки — начало" {...neighbors} />
       <PageTitle
         title={l.title}
         description={`Модуль ${l.module} · ${c.modules.find((m) => m.id === l.module)?.title}`}
@@ -450,13 +460,9 @@ function Lesson() {
         <p role="status">
           {status || (p?.read ? "Материал отмечен прочитанным" : "")}
         </p>
-        {next && (
-          <Link className="text-button" to={`${base}/lesson/${next.id}`}>
-            Следующий урок: {next.title}
-          </Link>
-        )}
       </section>
       <Notebook key={l.id} id={"note:" + l.id} />
+      <LessonNavigation label="Другие уроки — конец" {...neighbors} />
     </>
   );
 }

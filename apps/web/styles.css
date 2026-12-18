@@ -934,12 +934,13 @@ main {
   margin: 0 0 25px;
   gap: 10px;
 }
-.step-tabs > span {
+.step-tabs > button {
+  min-height: 44px;
   padding: 0 5px 13px;
   color: var(--muted);
   font-size: 12px;
 }
-.step-tabs > span.active {
+.step-tabs > button.active {
   color: var(--accent);
   border-bottom: 2px solid var(--accent);
 }
@@ -2065,7 +2066,7 @@ pre code {
   .lesson-body h2 {
     font-size: 17px;
   }
-  .step-tabs > span {
+  .step-tabs > button {
     font-size: 10px;
     padding: 0 0 12px;
   }
@@ -2650,3 +2651,11 @@ pre code {
  .sd-course h1, .sd-course h2, .sd-course p { overflow-wrap: anywhere; }
  .sd-bar { grid-template-columns: 120px 1fr; }
 }
+
+.lesson-navigation { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+.lesson-adjacent-link { display: flex; flex: 1 1 240px; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent); font-size: 13px; }
+.lesson-adjacent-link span { min-width: 0; }
+.lesson-adjacent-link small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; margin-top: 4px; }
+.lesson-adjacent-link svg { flex-shrink: 0; }
+.step-tabs > button:disabled { cursor: default; }
+.lesson-actions { flex-wrap: wrap; }

@@ -37,6 +37,36 @@ export function Back({
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>;
 }
+export function LessonNavigation({
+  previous,
+  next,
+  label,
+}: {
+  previous?: { to: string; title: string };
+  next?: { to: string; title: string };
+  label: string;
+}) {
+  return (
+    <nav className="lesson-navigation" aria-label={label}>
+      {previous && (
+        <Link to={previous.to} className="lesson-adjacent-link">
+          <ArrowLeft size={18} />
+          <span>
+            Предыдущий урок<small>{previous.title}</small>
+          </span>
+        </Link>
+      )}
+      {next && (
+        <Link to={next.to} className="lesson-adjacent-link">
+          <span>
+            Следующий урок<small>{next.title}</small>
+          </span>
+          <ChevronRight size={18} />
+        </Link>
+      )}
+    </nav>
+  );
+}
 export function Row({
   to,
   code,
